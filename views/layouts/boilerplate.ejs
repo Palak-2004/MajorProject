@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+
+    <!-- FONT AWESOME -->
+   <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+          rel="stylesheet">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/rating.css">
+
+    <!-- DARK MODE CORE STYLES -->
+    <style>
+        .dark-mode {
+            background-color: #121212 !important;
+            color: white !important;
+        }
+        .dark-mode nav, 
+        .dark-mode footer {
+            background-color: #1a1a1a !important;
+        }
+        .dark-mode .card {
+            background-color: #1f1f1f !important;
+            color: white;
+            border: 1px solid #333;
+        }
+        .dark-mode input,
+        .dark-mode textarea,
+        .dark-mode select {
+            background-color: #222 !important;
+            color: white !important;
+            border: 1px solid #444 !important;
+        }
+        .dark-mode .nav-link,
+        .dark-mode .navbar-brand {
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+
+        <!-- NAVBAR -->
+        <%- include("../includes/navbar.ejs") %>
+
+        <!-- MAIN SECTION -->
+        <main class="flex-grow-1 container mt-3">
+            <%- include("../includes/flash.ejs") %>
+            <%- body %>
+        </main>
+
+        <!-- FOOTER -->
+        <%- include("../includes/footer.ejs") %>
+
+    </div>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CUSTOM JS -->
+    <script src="/js/script.js"></script>
+
+    <!-- DARK MODE SCRIPT -->
+    <script>
+        const toggleBtn = document.getElementById("themeToggle");
+        const icon = document.getElementById("themeIcon");
+
+        // Initialize theme on load
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+            icon.classList.replace("bi-moon-fill", "bi-sun-fill");
+        }
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+
+                if (document.body.classList.contains("dark-mode")) {
+                    icon.classList.replace("bi-moon-fill", "bi-sun-fill");
+                    localStorage.setItem("theme", "dark");
+                } else {
+                    icon.classList.replace("bi-sun-fill", "bi-moon-fill");
+                    localStorage.setItem("theme", "light");
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

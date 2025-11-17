@@ -1,0 +1,67 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-danger d-flex align-items-center" href="/listings">
+      <i class="fa-solid fa-compass me-2"></i>Wanderlust
+    </a>
+
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- LEFT MENU -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/listings">Explore</a></li>
+      </ul>
+
+      <!-- SEARCH BAR
+<form class="d-flex mx-3" action="/listings/search" method="GET">
+  <input class="form-control search-input me-2" type="search" name="q" placeholder="Search listings..." aria-label="Search">
+  <button class="btn btn-outline-success search-btn" type="submit"><i class="fa fa-search"></i></button>
+</form> -->
+
+      <!-- RIGHT MENU -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <!-- Dark Mode Toggle -->
+        <li class="nav-item d-flex align-items-center me-3">
+          <button id="themeToggle" class="btn border rounded-circle d-flex align-items-center justify-content-center"
+            style="width:40px;height:40px;">
+            <i id="themeIcon" class="bi bi-moon-fill"></i>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" href="/listings/new">Airbnb your Home</a>
+        </li>
+
+        <% if (!currentUser) { %>
+          <li class="nav-item me-2">
+            <a href="/signup" class="btn btn-outline-primary px-3">Sign Up</a>
+          </li>
+          <li class="nav-item">
+            <a href="/login" class="btn btn-primary px-3">Log In</a>
+          </li>
+          <% } %>
+
+            <% if (currentUser) { %>
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="fw-semibold text-success">Hi, <%= currentUser.username %> 👋</span>
+              </li>
+              <li class="nav-item">
+                <form action="/logout" method="POST">
+                  <button class="btn btn-danger px-3">Log Out</button>
+                </form>
+              </li>
+              <% } %>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
