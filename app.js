@@ -92,6 +92,18 @@ app.use((req, res, next) => {
   next();
 });
 
+// ------------------------ ROOT ROUTE ------------------------
+app.get("/", (req, res) => {
+  res.redirect("/listings"); // or render a home page
+});
+
+// ------------------------ ROUTERS ------------------------
+app.use("/listings", listingRouter);
+app.use("/listings/:id/reviews", reviewRouter);
+app.use("/", userRouter);
+
+
+
 app.get("/demmouser", async(req, res) => {
   let fakeUser = new User({
     email: "student@gmail.com",
@@ -130,6 +142,8 @@ app.use((err, req, res, next) => {
 });
 
 // ------------------------ SERVER ------------------------
-app.listen(8080, () => {
-  console.log("Server is listening on port 8080");
+const port = process.env.PORT || 8080;  // fallback for local dev
+app.listen(port, () => {
+  console.log(`Server is listening on port ${port}`);
 });
+
